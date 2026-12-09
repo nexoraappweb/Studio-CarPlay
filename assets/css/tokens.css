@@ -1,0 +1,69 @@
+/* Studio CarPlay — design tokens
+   Graphite, platine, un seul accent (bleu glacier) réservé à la sélection et au focus. */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #0a0a0c;
+  --bg-elev: #0e0e11;
+  --surface: #131316;
+  --surface-2: #19191d;
+  --surface-3: #212126;
+  --surface-hover: #1d1d22;
+  --stage: #08080a;
+
+  /* Lignes */
+  --line: rgba(255, 255, 255, .07);
+  --line-2: rgba(255, 255, 255, .12);
+  --line-3: rgba(255, 255, 255, .2);
+
+  /* Texte */
+  --text: #f4f4f6;
+  --text-2: #a3a3ad;
+  --text-3: #8e8e98; /* 3.3 : contraste AA (≥ 4,5:1) sur toutes les surfaces sombres */
+  --text-inv: #0a0a0c;
+
+  /* Accent et statuts */
+  --accent: #6cb6ff;
+  --accent-strong: #3d9bff;
+  --accent-soft: rgba(108, 182, 255, .14);
+  --ok: #3ddc84;
+  --ok-soft: rgba(61, 220, 132, .12);
+  --warn: #ffb547;
+  --warn-soft: rgba(255, 181, 71, .12);
+  --danger: #ff6461;
+  --danger-soft: rgba(255, 100, 97, .12);
+  --info: #a8a4ff;
+  --info-soft: rgba(168, 164, 255, .13);
+
+  /* Typographie : polices système Apple, aucune police externe */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Rayons */
+  --r-xs: 6px;
+  --r-sm: 9px;
+  --r: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-pill: 999px;
+
+  /* Ombres */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow: 0 10px 30px -12px rgba(0, 0, 0, .7);
+  --shadow-lg: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 0 1px var(--line-2);
+
+  /* Mouvement */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.3, 1.4, .5, 1);
+  --t-fast: 140ms;
+  --t: 240ms;
+  --t-slow: 420ms;
+
+  /* Mise en page */
+  --sidebar-w: 252px;
+  --inspector-w: 340px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
