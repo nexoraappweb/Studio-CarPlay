@@ -1,0 +1,118 @@
+# Studio CarPlay — projet Xcode généré par XcodeGen (https://github.com/yonaskolb/XcodeGen).
+#   brew install xcodegen && cd ios && xcodegen generate && open StudioCarPlay.xcodeproj
+# Avant de compiler sur un appareil : renseigner DEVELOPMENT_TEAM, et adapter les identifiants
+# (bundle ID, App Group) s'ils sont déjà pris. Les mêmes valeurs figurent dans les Réglages du studio web.
+name: StudioCarPlay
+options:
+  bundleIdPrefix: com.nexora
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: fr
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "3.3.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  StudioCarPlay:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Studio CarPlay
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleDevelopmentRegion: fr
+        ITSAppUsesNonExemptEncryption: false
+        LSRequiresIPhoneOS: true
+        LSSupportsOpeningDocumentsInPlace: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        CFBundleURLTypes:
+          - CFBundleURLName: com.nexora.studiocarplay
+            CFBundleURLSchemes:
+              - studiocarplay
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Pack Studio CarPlay
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes:
+              - com.nexora.studiocarplay.pack
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.nexora.studiocarplay.pack
+            UTTypeDescription: Pack Studio CarPlay
+            UTTypeConformsTo:
+              - public.json
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - studiocarplay
+              public.mime-type:
+                - application/vnd.studiocarplay+json
+    entitlements:
+      path: App/StudioCarPlay.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.nexora.studiocarplay
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nexora.studiocarplay
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - target: StudioCarPlayWidgets
+  StudioCarPlayWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+      - path: Shared
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Studio CarPlay
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widget/StudioCarPlayWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.nexora.studiocarplay
+        # Météo réelle des calques « Météo » (WeatherKit). À activer seulement quand la capacité WeatherKit
+        # et le service WeatherKit (App Services) sont cochés pour com.nexora.studiocarplay.widgets dans le
+        # compte développeur (programme payant). Sinon, laisser commenté : la compilation et la signature
+        # restent possibles et le widget affiche « --° » (aucune valeur inventée).
+        # com.apple.developer.weatherkit: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nexora.studiocarplay.widgets
+schemes:
+  StudioCarPlay:
+    build:
+      targets:
+        StudioCarPlay: all
+        StudioCarPlayWidgets: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  StudioCarPlayWidgets:
+    build:
+      targets:
+        StudioCarPlay: all
+        StudioCarPlayWidgets: all
+    run:
+      config: Debug
+      executable: StudioCarPlay

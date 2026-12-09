@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Studio CarPlay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Studio CarPlay : studio professionnel de création de widgets CarPlay installables, de fonds iPhone et de plans de configuration, avec gestion des commandes, des clients et des livraisons.">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Navigation principale"></aside>
+  <main class="main" id="main" tabindex="-1">
+    <div class="boot" id="boot"><div class="boot-mark"></div><span>Chargement du studio…</span></div>
+  </main>
+  <nav class="tabbar" id="tabbar" aria-label="Navigation"></nav>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<noscript><p style="padding:40px;color:#fff">Studio CarPlay nécessite JavaScript.</p></noscript>
+
+<!-- Noyau -->
+<script src="assets/js/core/util.js"></script>
+<script src="assets/js/data/schema.js"></script>
+<script src="assets/js/core/db.js"></script>
+<script src="assets/js/core/store.js"></script>
+<script src="assets/js/core/migrate.js"></script>
+<script src="assets/js/core/ui.js"></script>
+<script src="assets/js/core/router.js"></script>
+<!-- Référentiels -->
+<script src="assets/js/data/capabilities.js"></script>
+<script src="assets/js/data/templates.js"></script>
+<!-- Moteurs -->
+<script src="assets/js/engine/widget-render.js"></script>
+<script src="assets/js/engine/wallpaper-engine.js"></script>
+<script src="assets/js/engine/zip.js"></script>
+<script src="assets/js/engine/pdf.js"></script>
+<script src="assets/js/engine/pack.js"></script>
+<script src="assets/js/engine/guide.js"></script>
+<script src="assets/js/engine/theme-engine.js"></script>
+<!-- Pages -->
+<script src="assets/js/pages/dashboard.js"></script>
+<script src="assets/js/pages/orders.js"></script>
+<script src="assets/js/pages/clients.js"></script>
+<script src="assets/js/pages/templates.js"></script>
+<script src="assets/js/pages/themes.js"></script>
+<script src="assets/js/pages/widget-studio.js"></script>
+<script src="assets/js/pages/wallpaper-studio.js"></script>
+<script src="assets/js/pages/layout.js"></script>
+<script src="assets/js/pages/previews.js"></script>
+<script src="assets/js/pages/exports.js"></script>
+<script src="assets/js/pages/deliveries.js"></script>
+<script src="assets/js/pages/library.js"></script>
+<script src="assets/js/pages/inspirations.js"></script>
+<script src="assets/js/pages/capabilities.js"></script>
+<script src="assets/js/pages/settings.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

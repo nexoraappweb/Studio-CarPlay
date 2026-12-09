@@ -1,0 +1,752 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studiocarplay.app/schema/studiocarplay-pack.schema.json",
+  "title": "Pack Studio CarPlay (.studiocarplay)",
+  "description": "Fichier JSON produit par le studio web (assets/js/engine/pack.js) et lu par l'app iOS (ios/Shared/DesignModels.swift). Les valeurs hors bornes sont ramenées dans les bornes à la lecture.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "designs"
+  ],
+  "properties": {
+    "format": {
+      "const": "studiocarplay.pack"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1
+    },
+    "locale": {
+      "type": "string",
+      "examples": [
+        "fr_FR"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "studio": {
+      "type": "string"
+    },
+    "order": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "number": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        }
+      }
+    },
+    "client": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "theme": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Présent quand le pack est un thème (collection de widgets assortis). L'app iOS regroupe les designs listés dans designIds (les autres designs du pack, par exemple dans une livraison, restent hors du thème) et peut les attribuer aux emplacements en une fois, dans cet ordre.",
+      "required": [
+        "id",
+        "name",
+        "designIds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "designIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Identifiants des designs du thème, dans l'ordre des emplacements 1, 2, 3"
+        },
+        "coverAssetId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Image de couverture facultative, présente dans assets"
+        }
+      }
+    },
+    "designs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "spec"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "spec": {
+            "$ref": "#/$defs/widgetSpec"
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "description": "Images référencées par imageAssetId, en base64, 1024 px maximum",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "mime": {
+            "enum": [
+              "image/png",
+              "image/jpeg"
+            ]
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "data": {
+            "type": "string",
+            "contentEncoding": "base64"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "widgetSpec": {
+      "type": "object",
+      "required": [
+        "content",
+        "style",
+        "background"
+      ],
+      "properties": {
+        "schema": {
+          "const": "studiocarplay.widget/1"
+        },
+        "family": {
+          "const": "systemSmall"
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "time",
+                "date",
+                "countdown",
+                "text",
+                "calendar",
+                "analog",
+                "image",
+                "weather",
+                "battery",
+                "welcome",
+                "event",
+                "seasonal",
+                "logo",
+                "composition"
+              ]
+            },
+            "eyebrow": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "primary": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "secondary": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "showDate": {
+              "type": "boolean"
+            },
+            "dateStyle": {
+              "enum": [
+                "weekday",
+                "long",
+                "numeric"
+              ]
+            },
+            "hour12": {
+              "type": "boolean"
+            },
+            "countdownTarget": {
+              "type": "string",
+              "description": "AAAA-MM-JJ"
+            },
+            "countdownUnit": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "dial": {
+              "enum": [
+                "ticks",
+                "numbers",
+                "minimal"
+              ]
+            }
+          }
+        },
+        "style": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "enum": [
+                "default",
+                "rounded",
+                "serif",
+                "monospaced"
+              ]
+            },
+            "weight": {
+              "enum": [
+                "regular",
+                "medium",
+                "semibold",
+                "bold",
+                "heavy",
+                "black"
+              ]
+            },
+            "primarySize": {
+              "type": "number",
+              "minimum": 16,
+              "maximum": 76
+            },
+            "secondarySize": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 24
+            },
+            "eyebrowSize": {
+              "type": "number",
+              "minimum": 9,
+              "maximum": 18
+            },
+            "textColor": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})$"
+            },
+            "secondaryColor": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})$"
+            },
+            "secondaryOpacity": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 1
+            },
+            "accentColor": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})$"
+            },
+            "hAlign": {
+              "enum": [
+                "leading",
+                "center",
+                "trailing"
+              ]
+            },
+            "vAlign": {
+              "enum": [
+                "top",
+                "center",
+                "bottom"
+              ]
+            },
+            "decoration": {
+              "enum": [
+                "none",
+                "bar",
+                "dot",
+                "ring",
+                "frame"
+              ]
+            },
+            "uppercaseEyebrow": {
+              "type": "boolean"
+            },
+            "inset": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 28,
+              "default": 16,
+              "description": "Marge intérieure du contenu, en points (espace de référence 170 pt). Ignorée si options.contentMarginsDisabled."
+            },
+            "offsetX": {
+              "type": "number",
+              "minimum": -24,
+              "maximum": 24,
+              "default": 0,
+              "description": "Décalage horizontal fin du texte, du calendrier ou de l'horloge, en points."
+            },
+            "offsetY": {
+              "type": "number",
+              "minimum": -24,
+              "maximum": 24,
+              "default": 0,
+              "description": "Décalage vertical fin du texte, du calendrier ou de l'horloge, en points."
+            },
+            "spacing": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 12,
+              "default": 0,
+              "description": "Espacement ajouté entre les lignes du bloc de texte (surtitre, principal, trait, secondaire), en points."
+            },
+            "letterSpacing": {
+              "type": "number",
+              "minimum": -2,
+              "maximum": 8
+            },
+            "lineHeight": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 1.6
+            },
+            "textOpacity": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 1
+            },
+            "textShadow": {
+              "type": "boolean"
+            },
+            "shadowColor": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "shadowBlur": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 16
+            },
+            "outlineWidth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "outlineColor": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "borderWidth": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Filet intérieur suivant la forme du widget (ContainerRelativeShape)"
+            },
+            "borderColor": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            }
+          }
+        },
+        "background": {
+          "type": "object",
+          "description": "containerBackground : visible sur iPhone, retiré par CarPlay",
+          "properties": {
+            "type": {
+              "enum": [
+                "solid",
+                "gradient",
+                "image"
+              ]
+            },
+            "color1": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})$"
+            },
+            "color2": {
+              "type": "string",
+              "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})$"
+            },
+            "angle": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 360,
+              "description": "Angle CSS : 0 = vers le haut"
+            },
+            "imageAssetId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "imageDim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.8
+            }
+          }
+        },
+        "foreground": {
+          "type": "object",
+          "description": "Visuel dessiné comme contenu : conservé dans CarPlay",
+          "properties": {
+            "imageAssetId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fit": {
+              "enum": [
+                "fill",
+                "fit"
+              ]
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1
+            },
+            "caption": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "underlay": {
+              "type": "boolean",
+              "description": "Visuel plein cadre derrière le contenu (types autres que image)"
+            },
+            "dim": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.8
+            },
+            "focusX": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.5,
+              "description": "Point de cadrage horizontal : 0 = bord gauche de l'image visible, 1 = bord droit"
+            },
+            "focusY": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.5,
+              "description": "Point de cadrage vertical : 0 = haut, 1 = bas"
+            },
+            "zoom": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3,
+              "default": 1,
+              "description": "Agrandissement du visuel au-delà du remplissage"
+            }
+          }
+        },
+        "options": {
+          "type": "object",
+          "properties": {
+            "keepBackgroundInCarPlay": {
+              "type": "boolean"
+            },
+            "contentMarginsDisabled": {
+              "type": "boolean"
+            }
+          }
+        },
+        "layers": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/layer"
+          },
+          "description": "Calques des types composés (weather, battery, welcome, event, seasonal, logo, composition)"
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "description": "Calque d'un widget composé. Cadre en points dans le repère 170 × 170 (origine en haut à gauche).",
+      "required": [
+        "id",
+        "type",
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "type": {
+          "enum": [
+            "text",
+            "shape",
+            "image",
+            "weather",
+            "battery",
+            "calendar",
+            "analog"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 170
+        },
+        "h": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 170
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Jetons : {heure} {date} {date_longue} {jour} {mois} {annee} {salutation} {compte}"
+        },
+        "font": {
+          "enum": [
+            "default",
+            "rounded",
+            "serif",
+            "monospaced"
+          ]
+        },
+        "weight": {
+          "enum": [
+            "regular",
+            "medium",
+            "semibold",
+            "bold",
+            "heavy",
+            "black"
+          ]
+        },
+        "size": {
+          "type": "number"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "align": {
+          "enum": [
+            "leading",
+            "center",
+            "trailing"
+          ]
+        },
+        "vAlign": {
+          "enum": [
+            "top",
+            "center",
+            "bottom"
+          ]
+        },
+        "letterSpacing": {
+          "type": "number"
+        },
+        "lineHeight": {
+          "type": "number"
+        },
+        "uppercase": {
+          "type": "boolean"
+        },
+        "target": {
+          "type": "string",
+          "description": "AAAA-MM-JJ, date cible du jeton {compte}"
+        },
+        "shadow": {
+          "type": "object",
+          "properties": {
+            "on": {
+              "type": "boolean"
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "blur": {
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          }
+        },
+        "outline": {
+          "type": "object",
+          "properties": {
+            "on": {
+              "type": "boolean"
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "width": {
+              "type": "number"
+            }
+          }
+        },
+        "shape": {
+          "enum": [
+            "rect",
+            "circle",
+            "ring",
+            "line"
+          ]
+        },
+        "fill": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "fillOpacity": {
+          "type": "number"
+        },
+        "stroke": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "strokeWidth": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "assetId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fit": {
+          "enum": [
+            "fill",
+            "fit"
+          ]
+        },
+        "place": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "unit": {
+          "enum": [
+            "C",
+            "F"
+          ]
+        },
+        "showIcon": {
+          "type": "boolean"
+        },
+        "showCondition": {
+          "type": "boolean"
+        },
+        "showPlace": {
+          "type": "boolean"
+        },
+        "style": {
+          "enum": [
+            "ring",
+            "bar",
+            "text"
+          ]
+        },
+        "showLabel": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "dial": {
+          "enum": [
+            "ticks",
+            "numbers",
+            "minimal"
+          ]
+        }
+      }
+    }
+  }
+}
